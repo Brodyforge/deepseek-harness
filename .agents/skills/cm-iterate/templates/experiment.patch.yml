@@ -1,0 +1,19 @@
+# Experiment overlay over the shipped headless profile.
+# Copy to research/experiments/<NNN>-<slug>/experiment.patch.yml and fill the placeholders.
+# Run: pnpm dsh --profile headless --patch research/experiments/<NNN>-<slug>/experiment.patch.yml "<task>"
+
+# Never upload research sessions.
+- id: session-log-deepseek
+  config:
+    enabled: false
+
+# Keep every run's session log inside the experiment's run directory.
+- id: session-persistence-jsonl
+  config:
+    root: './research/runs/<NNN>/<group>'
+    compression: none
+
+# Experiment switch. Baseline group: leave the switch at its default (off).
+# - id: compaction-basic
+#   config:
+#     <field>: <value>
